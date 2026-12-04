@@ -452,7 +452,7 @@
       select(item.id);
       var b = lastBounds[item.id];
       if (item.kind && nearHandle(item, p)) {
-        drag = { mode: 'resize', id: item.id, cx: b.x + b.w / 2, cy: b.y + b.h / 2, startDist: Math.max(10, Math.hypot(p.x - (b.x + b.w / 2), p.y - (b.y + b.h / 2)), startScale: item.scale || 1 };
+        drag = { mode: 'resize', id: item.id, cx: b.x + b.w / 2, cy: b.y + b.h / 2, startDist: Math.max(10, Math.hypot(p.x - (b.x + b.w / 2), p.y - (b.y + b.h / 2))), startScale: item.scale || 1 };
       } else {
         drag = { mode: 'move', id: item.id, sx: p.x, sy: p.y, ox: item.x, oy: item.y, isSticker: !!item.kind };
       }
