@@ -166,7 +166,7 @@
         { role: 'sub', text: '월 30만원으로 시작하는 법', x: 640, y: 556, size: 40, font: 'Noto Sans KR', weight: 700, box: true, boxColor: 'rgba(0,0,0,0.55)', color1: '#FFEFC2', color2: '#FFEFC2', letterSpacing: -1 }
       ],
       stickers: [
-        { kind: 'badge', label: '100%', x: 1088, y: 372, scale: 0.92, rotate: 9, color: '#FF2E4C' }
+        { kind: 'badge', label: '100%', x: 1152, y: 302, scale: 0.92, rotate: 9, color: '#FF2E4C' }
       ]
     },
     {

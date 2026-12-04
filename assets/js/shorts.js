@@ -47,7 +47,7 @@
     ctx.drawImage(img, (W - dw) / 2 + panX, (H - dh) / 2 + panY, dw, dh);
   }
 
-  function drawCut(cut, local) {
+  function drawCutImage(cut, local) {
     if (!cut || !cut.img) return;
     var u = cut.duration > 0 ? TK.ease(TK.clamp(local / cut.duration, 0, 1)) : 0;
     var zoom = 1, px = 0, py = 0;
@@ -61,7 +61,6 @@
     ctx.save();
     drawCover(cut.img, zoom, px, py);
     ctx.restore();
-    drawSubtitle(cut);
   }
 
   function wrapLines(text, maxW) {
@@ -80,11 +79,14 @@
     return out;
   }
 
-  function drawSubtitle(cut) {
+  function drawSubtitle(cut, alpha) {
     var st = state.style;
     var text = (cut.subtitle || '').trim();
     if (!text) return;
+    alpha = alpha == null ? 1 : alpha;
+    if (alpha <= 0.01) return;
     ctx.save();
+    ctx.globalAlpha = alpha;
     ctx.textBaseline = 'top';
     ctx.textAlign = 'left';
     ctx.font = '900 ' + st.size + 'px "' + st.font + '", "Noto Sans KR", sans-serif';
@@ -102,11 +104,11 @@
       var x = (W - w) / 2;
       var y = topY + i * lineH;
       if (st.box) {
-        ctx.globalAlpha = st.boxOpacity / 100;
+        ctx.globalAlpha = alpha * (st.boxOpacity / 100);
         ctx.fillStyle = '#000000';
         TK.roundRect(ctx, x - 28, y - 12, w + 56, st.size * 1.14 + 24, 16);
         ctx.fill();
-        ctx.globalAlpha = 1;
+        ctx.globalAlpha = alpha;
       }
       if (st.strokeOn && st.stroke > 0) {
         ctx.strokeStyle = '#000000';
@@ -187,14 +189,22 @@
     var pos = cutIndexAt(time);
     if (pos) {
       var cut = state.cuts[pos.index];
-      drawCut(cut, pos.local);
+      var next = pos.index < state.cuts.length - 1 ? state.cuts[pos.index + 1] : null;
       var tr = 0.38;
-      if (pos.index < state.cuts.length - 1 && pos.local > cut.duration - tr) {
-        var p = (pos.local - (cut.duration - tr)) / tr;
+      var p = 0;
+      drawCutImage(cut, pos.local);
+      if (next && pos.local > cut.duration - tr) {
+        p = TK.ease(TK.clamp((pos.local - (cut.duration - tr)) / tr, 0, 1));
         ctx.save();
-        ctx.globalAlpha = TK.ease(TK.clamp(p, 0, 1));
-        drawCut(state.cuts[pos.index + 1], 0);
+        ctx.globalAlpha = p;
+        drawCutImage(next, 0);
         ctx.restore();
+      }
+      if (p > 0) {
+        drawSubtitle(cut, 1 - p);
+        drawSubtitle(next, p);
+      } else {
+        drawSubtitle(cut, 1);
       }
     }
     if (state.safe && !isExport && state.cuts.length) drawSafeZone();
