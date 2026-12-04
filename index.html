@@ -43,7 +43,7 @@ window.addEventListener('unhandledrejection', function (e) { try { window.__tkEr
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
 {"@type":"Question","name":"썸네일 만드는 데 회원가입이 필요한가요?","acceptedAnswer":{"@type":"Answer","text":"아니요. TubeKit은 설치·회원가입·로그인 없이 브라우저에서 바로 사용하며, 모든 이미지 처리는 사용자 기기 안에서만 이루어집니다."}},
-{"@type":"Question","name":"썸네일은 어떤 크기로 저장되나요?","acceptedAnswer":{"@type":"Answer","text":"유튜브 권장 규격인 1280×720(16:9) 고화질 PNG로 저장됩니다. 유튜브 최대 업로드 용량 2MB 이내로 제작됩니다."}},
+{"@type":"Question","name":"썸네일은 어떤 크기로 저장되나요?","acceptedAnswer":{"@type":"Answer","text":"유튜브가 요구하는 16:9 비율(최소 폭 640px 이상)에 맞춰 1280×720 고화질 PNG로 저장됩니다. 유튜브의 권장 해상도는 3840×2160이고, 용량 제한은 업로드 기기 기준(모바일 2MB, 데스크톱 50MB)입니다."}},
 {"@type":"Question","name":"쇼츠 영상은 어떤 형식으로 내보내지나요?","acceptedAnswer":{"@type":"Answer","text":"브라우저가 MP4 녹화를 지원하면 MP4로, 지원하지 않으면 WebM으로 저장됩니다. 두 형식 모두 유튜브 쇼츠·릴스·틱톡에 업로드할 수 있습니다."}},
 {"@type":"Question","name":"업로드한 이미지와 음악은 서버로 전송되나요?","acceptedAnswer":{"@type":"Answer","text":"전송되지 않습니다. 이미지·음악·자막은 모두 브라우저 메모리에서만 처리되고 새로고침하면 사라집니다."}},
 {"@type":"Question","name":"쇼츠에 워터마크가 들어가나요?","acceptedAnswer":{"@type":"Answer","text":"TubeKit은 결과물에 워터마크를 넣지 않습니다. 다만 사용한 이미지·음원의 저작권은 사용자가 확인해야 합니다."}}]}
@@ -346,6 +346,8 @@ window.addEventListener('unhandledrejection', function (e) { try { window.__tkEr
         <button data-modal="guide">사용 가이드</button>
         <button data-modal="privacy">개인정보처리방침</button>
         <button data-modal="terms">이용약관</button>
+        <a href="guides/thumbnail-ctr/">썸네일 CTR 가이드</a>
+        <a href="guides/shorts-safezone/">쇼츠 세이프존 가이드</a>
         <a href="sitemap.xml">사이트맵</a>
       </nav>
     </div>

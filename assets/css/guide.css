@@ -1,0 +1,45 @@
+/* TubeKit 가이드 페이지 (2026-12-04) */
+.guide-page{position:relative;z-index:1;max-width:860px;margin:0 auto;padding:0 20px 80px}
+.guide-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.guide-nav .brand{display:inline-flex;align-items:center;gap:10px;color:var(--text);text-decoration:none;font-weight:800;letter-spacing:-.02em}
+.guide-nav .brand small{display:block;font-size:10.5px;color:var(--muted);font-weight:700;letter-spacing:.06em}
+.guide-nav a.back{font-size:13px;font-weight:700;color:var(--text-dim);border:1px solid var(--line-strong);border-radius:10px;padding:8px 12px;text-decoration:none;background:rgba(255,255,255,.03)}
+.guide-nav a.back:hover{color:var(--text);border-color:var(--cyan)}
+.guide-hero{padding:44px 0 26px;border-bottom:1px solid var(--line);margin-bottom:28px}
+.guide-hero .eyebrow{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--cyan);margin:0 0 14px}
+.guide-hero h1{font-size:clamp(26px,4.4vw,40px);line-height:1.28;letter-spacing:-.035em;font-weight:900;margin:0 0 14px;text-wrap:balance}
+.guide-hero p.lead{font-size:16px;line-height:1.85;color:var(--text-dim);margin:0 0 16px}
+.guide-meta{font-size:12.5px;color:var(--muted);margin:0}
+.guide-body h2{font-size:clamp(19px,2.6vw,23px);letter-spacing:-.03em;font-weight:850;margin:38px 0 12px;scroll-margin-top:20px}
+.guide-body h3{font-size:16px;font-weight:800;margin:22px 0 8px;color:var(--text)}
+.guide-body p{font-size:15.5px;line-height:1.9;color:var(--text-dim);margin:0 0 14px}
+.guide-body strong{color:var(--text);font-weight:800}
+.guide-body ul,.guide-body ol{margin:0 0 16px;padding-left:22px;color:var(--text-dim);font-size:15.5px;line-height:1.85}
+.guide-body li{margin:0 0 7px}
+.table-wrap{overflow-x:auto;margin:0 0 18px;border:1px solid var(--line);border-radius:12px;background:var(--panel-2)}
+.table-wrap table{width:100%;min-width:460px;border-collapse:collapse;font-size:14px}
+.table-wrap th,.table-wrap td{padding:11px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+.table-wrap thead th{background:rgba(255,255,255,.04);font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.table-wrap tbody tr:last-child td{border-bottom:0}
+.table-wrap td{color:var(--text-dim);font-variant-numeric:tabular-nums}
+.table-wrap td.num{text-align:right;white-space:nowrap}
+.cta-box{margin:34px 0;padding:22px;border-radius:16px;border:1px solid var(--line-strong);background:linear-gradient(135deg,rgba(255,46,76,.12),rgba(0,212,255,.10))}
+.cta-box strong{display:block;font-size:16.5px;margin:0 0 6px;color:var(--text)}
+.cta-box p{margin:0 0 14px;font-size:14px;color:var(--text-dim)}
+.btn-cta{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:#fff;text-decoration:none;font-weight:800;font-size:14px;padding:11px 18px;border-radius:11px}
+.btn-cta:hover{filter:brightness(1.08)}
+.btn-ghost{display:inline-flex;margin-left:10px;font-size:13.5px;font-weight:700;color:var(--text-dim);text-decoration:none;border:1px solid var(--line-strong);border-radius:11px;padding:10px 14px}
+.btn-ghost:hover{color:var(--text);border-color:var(--cyan)}
+.faq-block h2{margin-top:44px}
+.faq-block details{border:1px solid var(--line);border-radius:12px;background:var(--panel-2);padding:0 16px;margin-bottom:10px}
+.faq-block details[open]{border-color:rgba(0,212,255,.35)}
+.faq-block summary{cursor:pointer;list-style:none;display:flex;align-items:flex-start;gap:10px;padding:14px 0;font-weight:800;font-size:14.5px;color:var(--text);line-height:1.6}
+.faq-block summary::-webkit-details-marker{display:none}
+.faq-block summary:after{content:"+";margin-left:auto;color:var(--muted);font-weight:900}
+.faq-block details[open] summary:after{content:"−"}
+.faq-block .a{padding:0 0 14px;color:var(--text-dim);font-size:14.5px;line-height:1.8}
+.faq-block .a p{margin:0;font-size:14.5px}
+.guide-foot{margin-top:48px;padding-top:22px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--muted)}
+.guide-foot a{color:var(--text-dim);text-decoration:none}
+.guide-foot a:hover{color:var(--cyan)}
+@media(max-width:640px){.guide-hero{padding:32px 0 20px}.btn-cta,.btn-ghost{width:100%;justify-content:center;margin:0 0 8px}.btn-ghost{margin-left:0}}
