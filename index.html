@@ -25,6 +25,12 @@
 <meta name="twitter:title" content="TubeKit — 유튜브 썸네일 제작기 &amp; 쇼츠 제작기">
 <meta name="twitter:description" content="프리셋으로 3초 만에 끝내는 1280×720 썸네일, 이미지·자막·BGM으로 만드는 9:16 쇼츠.">
 <meta name="twitter:image" content="https://leehong2717-tech.github.io/tubekit/assets/og.png">
+<script>
+/* internal diagnostics: keeps client-side errors readable for verification (not shown to users) */
+window.__tkErrors = [];
+window.addEventListener('error', function (e) { try { window.__tkErrors.push(String((e && e.message) || e)); } catch (_) { } });
+window.addEventListener('unhandledrejection', function (e) { try { window.__tkErrors.push('promise: ' + String(e && e.reason)); } catch (_) { } });
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
