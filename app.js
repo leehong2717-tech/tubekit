@@ -1034,8 +1034,8 @@ function thumbSnapshot() {
 function updateUndoBtn() {
   const b = $('#btnUndo');
   if (!b) return;
-  b.disabled = undoStack.length === 0;
-  b.title = undoStack.length ? '되돌리기 (Ctrl+Z)' : '되돌릴 작업이 없습니다';
+  b.disabled = undoStack.length <= 1;
+  b.title = undoStack.length > 1 ? '되돌리기 (Ctrl+Z)' : '되돌릴 작업이 없습니다';
 }
 /* coalesce: one snapshot per continuous slider drag / typing burst */
 function pushUndo(coalesce = false) {
@@ -1056,7 +1056,7 @@ function resolveBgSource(srcId) {
   return T.bg.source;
 }
 function undoThumb() {
-  if (!undoStack.length) { toast('되돌릴 작업이 없습니다'); return; }
+  if (undoStack.length <= 1) { toast('되돌릴 작업이 없습니다'); return; }
   const prev = JSON.parse(undoStack.pop());
   const keepSel = T.selected;
   T.bg = Object.assign(defaultBg(), prev.bg, { source: resolveBgSource(prev.bg.srcId) });
