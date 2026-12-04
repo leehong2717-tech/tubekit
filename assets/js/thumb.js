@@ -1158,7 +1158,7 @@
       fileInput.value = '';
     });
     if (shell) {
-      ['dragover'].forEach(function (evt) { shell.addEventListener(evt, function (e) e.preventDefault()); });
+      ['dragover'].forEach(function (evt) { shell.addEventListener(evt, function (e) { e.preventDefault(); }); });
       shell.addEventListener('drop', function (e) {
         e.preventDefault();
         var f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
