@@ -1,387 +1,327 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ko">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>TubeKit 튜브킷 — 유튜브 썸네일 제작기 &amp; 쇼츠 자동 제작기</title>
-<meta name="description" content="유튜브 썸네일 제작기와 쇼츠 제작기를 하나로. 1280×720 썸네일을 프리셋으로 3초 만에 만들고, 이미지·자막·BGM으로 9:16 쇼츠 영상을 브라우저에서 바로 내보내세요. 설치·회원가입·워터마크 없이 100% 무료.">
-<meta name="keywords" content="유튜브 썸네일 제작기, 썸네일 만들기, 유튜브 썸네일, 쇼츠 제작기, 쇼츠 만들기, 숏츠 편집, 9:16 영상, 무료 썸네일, 유튜브 스튜디오">
-<meta name="robots" content="index,follow,max-image-preview:large">
-<meta name="author" content="TubeKit">
-<meta name="theme-color" content="#0B0D12">
-<link rel="canonical" href="https://leehong2717-tech.github.io/tubekit/">
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="assets/favicon.svg">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="TubeKit 튜브킷">
-<meta property="og:title" content="TubeKit — 유튜브 썸네일 제작기 &amp; 쇼츠 제작기">
-<meta property="og:description" content="프리셋으로 3초 만에 끝내는 1280×720 썸네일, 이미지·자막·BGM으로 만드는 9:16 쇼츠. 브라우저에서 바로, 무료로.">
-<meta property="og:url" content="https://leehong2717-tech.github.io/tubekit/">
-<meta property="og:locale" content="ko_KR">
-<meta property="og:image" content="https://leehong2717-tech.github.io/tubekit/assets/og.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="TubeKit — 유튜브 썸네일 제작기 &amp; 쇼츠 제작기">
-<meta name="twitter:description" content="프리셋으로 3초 만에 끝내는 1280×720 썸네일, 이미지·자막·BGM으로 만드는 9:16 쇼츠.">
-<meta name="twitter:image" content="https://leehong2717-tech.github.io/tubekit/assets/og.png">
-<script>
-/* internal diagnostics: keeps client-side errors readable for verification (not shown to users) */
-window.__tkErrors = [];
-window.addEventListener('error', function (e) { try { window.__tkErrors.push(String((e && e.message) || e)); } catch (_) { } });
-window.addEventListener('unhandledrejection', function (e) { try { window.__tkErrors.push('promise: ' + String(e && e.reason)); } catch (_) { } });
-</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Do+Hyeon&family=Jua&family=Noto+Sans+KR:wght@400;500;700;900&family=Bebas+Neue&family=Anton&display=swap">
-<link rel="stylesheet" href="assets/css/app.css">
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebApplication","name":"TubeKit 튜브킷","url":"https://leehong2717-tech.github.io/tubekit/","applicationCategory":"DesignApplication","operatingSystem":"Web","inLanguage":"ko-KR","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"description":"유튜브 썸네일 제작기와 쇼츠 제작기를 하나로 합친 무료 웹 스튜디오. 1280×720 썸네일 프리셋과 9:16 쇼츠 영상 내보내기를 브라우저에서 바로 제공합니다.","publisher":{"@type":"Organization","name":"TubeKit","url":"https://leehong2717-tech.github.io/tubekit/"}}
-</script>
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
-{"@type":"Question","name":"썸네일 만드는 데 회원가입이 필요한가요?","acceptedAnswer":{"@type":"Answer","text":"아니요. TubeKit은 설치·회원가입·로그인 없이 브라우저에서 바로 사용하며, 모든 이미지 처리는 사용자 기기 안에서만 이루어집니다."}},
-{"@type":"Question","name":"썸네일은 어떤 크기로 저장되나요?","acceptedAnswer":{"@type":"Answer","text":"유튜브가 요구하는 16:9 비율(최소 폭 640px 이상)에 맞춰 1280×720 고화질 PNG로 저장됩니다. 유튜브의 권장 해상도는 3840×2160이고, 용량 제한은 업로드 기기 기준(모바일 2MB, 데스크톱 50MB)입니다."}},
-{"@type":"Question","name":"쇼츠 영상은 어떤 형식으로 내보내지나요?","acceptedAnswer":{"@type":"Answer","text":"브라우저가 MP4 녹화를 지원하면 MP4로, 지원하지 않으면 WebM으로 저장됩니다. 두 형식 모두 유튜브 쇼츠·릴스·틱톡에 업로드할 수 있습니다."}},
-{"@type":"Question","name":"업로드한 이미지와 음악은 서버로 전송되나요?","acceptedAnswer":{"@type":"Answer","text":"전송되지 않습니다. 이미지·음악·자막은 모두 브라우저 메모리에서만 처리되고 새로고침하면 사라집니다."}},
-{"@type":"Question","name":"쇼츠에 워터마크가 들어가나요?","acceptedAnswer":{"@type":"Answer","text":"TubeKit은 결과물에 워터마크를 넣지 않습니다. 다만 사용한 이미지·음원의 저작권은 사용자가 확인해야 합니다."}}]}
-</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0B0D12">
+  <title>TubeKit 튜브킷 — 유튜브 썸네일 제작기 &amp; 쇼츠 자동 제작기</title>
+  <meta name="description" content="유튜브 썸네일 제작기와 쇼츠 제작기를 하나로. 1280×720 썸네일을 프리셋으로 3초 만에 만들고, 이미지·자막·BGM으로 9:16 쇼츠 영상을 브라우저에서 바로 내보내세요. 설치·회원가입·워터마크 없이 100% 무료.">
+  <meta name="keywords" content="유튜브 썸네일 제작기, 썸네일 만들기, 유튜브 썸네일, 쇼츠 제작기, 쇼츠 만들기, 숏츠 편집, 9:16 영상, 무료 썸네일, 유튜브 스튜디오">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="author" content="TubeKit">
+  <link rel="canonical" href="https://leehong2717-tech.github.io/tubekit/">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/favicon.svg">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="TubeKit 튜브킷">
+  <meta property="og:title" content="TubeKit — 유튜브 썸네일 제작기 &amp; 쇼츠 제작기">
+  <meta property="og:description" content="프리셋으로 3초 만에 끝내는 1280×720 썸네일, 이미지·자막·BGM으로 만드는 9:16 쇼츠. 브라우저에서 바로, 무료로.">
+  <meta property="og:url" content="https://leehong2717-tech.github.io/tubekit/">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:image" content="https://leehong2717-tech.github.io/tubekit/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="TubeKit — 유튜브 썸네일 제작기 &amp; 쇼츠 제작기">
+  <meta name="twitter:description" content="프리셋으로 3초 만에 끝내는 1280×720 썸네일, 이미지·자막·BGM으로 만드는 9:16 쇼츠.">
+  <meta name="twitter:image" content="https://leehong2717-tech.github.io/tubekit/assets/og.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Do+Hyeon&family=Jua&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script>
+  /* 오류 진단용(사용자 화면에는 보이지 않음): 콘솔 오류 확인에 사용 */
+  window.__tkErrors = [];
+  window.addEventListener('error', function (e) { try { window.__tkErrors.push(String((e && e.message) || e)); } catch (_) { } });
+  window.addEventListener('unhandledrejection', function (e) { try { window.__tkErrors.push('promise: ' + String(e && e.reason)); } catch (_) { } });
+  </script>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"WebApplication","name":"TubeKit 튜브킷","url":"https://leehong2717-tech.github.io/tubekit/","applicationCategory":"DesignApplication","operatingSystem":"Web","inLanguage":"ko-KR","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"description":"유튜브 썸네일 제작기와 쇼츠 제작기를 하나로 합친 무료 웹 스튜디오. 1280×720 썸네일 프리셋과 9:16 쇼츠 영상 내보내기를 브라우저에서 바로 제공합니다.","publisher":{"@type":"Organization","name":"TubeKit","url":"https://leehong2717-tech.github.io/tubekit/"}}
+  </script>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+  {"@type":"Question","name":"썸네일 만드는 데 회원가입이 필요한가요?","acceptedAnswer":{"@type":"Answer","text":"아니요. TubeKit은 설치·회원가입·로그인 없이 브라우저에서 바로 사용하며, 모든 이미지 처리는 사용자 기기 안에서만 이루어집니다."}},
+  {"@type":"Question","name":"썸네일은 어떤 크기로 저장되나요?","acceptedAnswer":{"@type":"Answer","text":"유튜브가 요구하는 16:9 비율(최소 폭 640px 이상)에 맞춰 1280×720 고화질 PNG로 저장됩니다. 유튜브의 권장 해상도는 3840×2160이고, 용량 제한은 업로드 기기 기준(모바일 2MB, 데스크톱 50MB)입니다."}},
+  {"@type":"Question","name":"쇼츠 영상은 어떤 형식으로 내보내지나요?","acceptedAnswer":{"@type":"Answer","text":"브라우저가 MP4 녹화를 지원하면 MP4로, 지원하지 않으면 WebM으로 저장됩니다. 두 형식 모두 유튜브 쇼츠·릴스·틱톡에 업로드할 수 있습니다."}},
+  {"@type":"Question","name":"업로드한 이미지와 음악은 서버로 전송되나요?","acceptedAnswer":{"@type":"Answer","text":"전송되지 않습니다. 이미지·음악·자막은 모두 브라우저 메모리에서만 처리되고 새로고침하면 사라집니다."}},
+  {"@type":"Question","name":"쇼츠에 워터마크가 들어가나요?","acceptedAnswer":{"@type":"Answer","text":"TubeKit은 결과물에 워터마크를 넣지 않습니다. 다만 사용한 이미지·음원의 저작권은 사용자가 확인해야 합니다."}}]}
+  </script>
 </head>
-<body>
-<a class="skip-link" href="#stageMain">본문 바로가기</a>
+<body data-tab="thumb">
+<h1 class="sr-only">TubeKit — 유튜브 썸네일 제작기 &amp; 쇼츠 자동 제작기 (무료 웹 스튜디오)</h1>
 
-<div class="app">
+  <!-- ===================== HEADER ===================== -->
   <header class="topbar">
-    <a class="brand" href="./" aria-label="TubeKit 홈">
-      <span class="brand-mark" aria-hidden="true">
-        <svg viewBox="0 0 40 40" width="34" height="34" fill="none">
-          <defs>
-            <linearGradient id="bmg" x1="0" y1="0" x2="40" y2="40"><stop offset="0" stop-color="#FF2E4C"/><stop offset="1" stop-color="#FF7A5A"/></linearGradient>
-            <linearGradient id="bmg2" x1="4" y1="6" x2="36" y2="34"><stop offset="0" stop-color="#00D4FF"/><stop offset="1" stop-color="#0090FF"/></linearGradient>
-          </defs>
-          <rect x="1.5" y="1.5" width="37" height="37" rx="11" stroke="url(#bmg2)" stroke-opacity=".5" stroke-width="1.4"/>
-          <rect x="7" y="10" width="26" height="20" rx="6" fill="url(#bmg)"/>
-          <path d="M18 15.6l6.6 4.4-6.6 4.4V15.6z" fill="#0B0D12"/>
-          <path d="M7 34.2l3.4-3.2M33 34.2l-3.4-3.2" stroke="#00D4FF" stroke-width="1.6" stroke-linecap="round" opacity=".7"/>
-        </svg>
-      </span>
-      <span class="brand-text">TubeKit<small>튜브킷 스튜디오</small></span>
-    </a>
+    <div class="brand">
+      <div class="logo"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+      <div class="brand-text"><b>TubeKit</b><span>Creator Studio</span></div>
+    </div>
 
-    <nav class="mode-tabs" role="tablist" aria-label="스튜디오 모드">
-      <button class="mode-tab is-active" role="tab" aria-selected="true" data-mode="thumb" id="tabThumb"><span aria-hidden="true">🖼️</span> 썸네일 스튜디오</button>
-      <button class="mode-tab" role="tab" aria-selected="false" data-mode="shorts" id="tabShorts"><span aria-hidden="true">🎬</span> 쇼츠 제작기</button>
+    <nav class="tabs" role="tablist" aria-label="스튜디오 전환">
+      <button class="tab is-active" data-tab="thumb" role="tab" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 15 5-5 4 4 3-3 6 6"/></svg>
+        썸네일 스튜디오
+      </button>
+      <button class="tab" data-tab="shorts" role="tab" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="m10 9 5 3-5 3z"/></svg>
+        쇼츠 제작기
+      </button>
     </nav>
 
     <div class="top-actions">
-      <button class="btn btn-ghost btn-sm" data-modal="guide">가이드</button>
-      <button class="btn btn-ghost btn-sm" data-modal="privacy">개인정보</button>
-      <button class="btn btn-ghost btn-sm" data-modal="terms">이용약관</button>
-      <button class="btn btn-primary btn-sm" data-modal="guide" id="topCta">시작하기</button>
+      <button class="btn ghost" id="btnGuideOpen" type="button" title="사용 가이드 · 규격 가이드 바로가기">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5V5a1 1 0 0 1 1-1h6v16H5.5A1.5 1.5 0 0 0 4 21.5"/><path d="M20 19.5V5a1 1 0 0 0-1-1h-6v16h5.5a1.5 1.5 0 0 1 1.5 1.5"/></svg>
+        <span>가이드</span>
+      </button>
+      <div class="act-group" data-for="thumb">
+        <button class="btn ghost" id="btnUndo" type="button" title="되돌리기 (Ctrl+Z)" aria-label="되돌리기">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>
+          <span>되돌리기</span>
+        </button>
+        <button class="btn ghost" id="btnFeed" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+          <span>피드 미리보기</span>
+        </button>
+        <button class="btn primary" id="btnThumbDownload" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/></svg>
+          <span>PNG 다운로드</span>
+        </button>
+      </div>
+      <div class="act-group" data-for="shorts">
+        <button class="btn primary" id="btnShortsExportTop" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/></svg>
+          <span>영상 내보내기</span>
+        </button>
+      </div>
     </div>
   </header>
 
-  <main id="stageMain">
-    <h1 class="sr-only">TubeKit — 유튜브 썸네일 제작기 &amp; 쇼츠 자동 제작기 (무료 웹 스튜디오)</h1>
-    <!-- ================= THUMBNAIL STUDIO ================= -->
-    <section class="studio" id="view-thumb" aria-labelledby="tabThumb">
-      <aside class="panel panel-l" aria-label="썸네일 도구">
-        <div class="panel-scroll">
-          <section class="block">
-            <div class="block-head">
-              <h2>원클릭 프리셋</h2>
-              <span class="pill">5종</span>
-            </div>
-            <p class="block-sub">누르면 제목·색·스티커까지 한 번에 세팅됩니다.</p>
-            <div class="preset-grid" id="presetGrid"></div>
-          </section>
+  <main>
+    <!-- ===================== 1. THUMBNAIL STUDIO ===================== -->
+    <section class="studio" id="view-thumb">
+      <aside class="panel panel-left">
+        <div class="pane">
+          <div class="pane-title">원클릭 프리셋 <span class="chip">5</span></div>
+          <div class="preset-list" id="presetList"><div class="skeleton">프리셋 생성 중…</div></div>
+        </div>
 
-          <section class="block">
-            <div class="block-head">
-              <h2>배경 이미지</h2>
-              <button class="mini-btn" id="thumbImgRemove" hidden>제거</button>
-            </div>
-            <div class="dropzone" id="thumbDrop" tabindex="0" role="button" aria-label="배경 이미지 업로드">
-              <input type="file" id="thumbFile" accept="image/png,image/jpeg,image/webp,image/gif" hidden>
-              <span class="dz-icon" aria-hidden="true">
-                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 16V4m0 0L8 8m4-4l4 4"/><path d="M4 15v3a2 2 0 002 2h12a2 2 0 002-2v-3" stroke-linecap="round"/></svg>
-              </span>
-              <b>이미지를 끌어다 놓기</b>
-              <span>또는 클릭해서 업로드</span>
-              <em>JPG · PNG · WebP</em>
-            </div>
-            <p class="file-line"><span id="thumbFileName">그라데이션 배경 사용 중</span></p>
-            <p class="hint">이미지는 캔버스에서 <b>드래그</b>해 위치를, <b>휠</b>로 확대·축소합니다.</p>
+        <div class="pane">
+          <div class="pane-title">배경 이미지</div>
+          <label class="dropzone" id="bgDrop">
+            <input type="file" accept="image/*" id="bgFile" hidden>
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4m0 0-4 4m4-4 4 4"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
+            <b>이미지 업로드</b>
+            <span>클릭하거나 드래그 앤 드롭</span>
+          </label>
+          <button class="btn sm ghost block" id="bgRevert" type="button">프리셋 배경으로 되돌리기</button>
+        </div>
 
-            <div class="range-list">
-              <label class="range-row"><span>밝기</span><input type="range" id="bgBrightness" min="40" max="170" value="100"><output id="bgBrightnessOut">100</output></label>
-              <label class="range-row"><span>대비</span><input type="range" id="bgContrast" min="40" max="180" value="100"><output id="bgContrastOut">100</output></label>
-              <label class="range-row"><span>채도</span><input type="range" id="bgSaturate" min="0" max="220" value="100"><output id="bgSaturateOut">100</output></label>
-              <label class="range-row"><span>블러</span><input type="range" id="bgBlur" min="0" max="26" value="0"><output id="bgBlurOut">0</output></label>
-              <label class="range-row"><span>어둡게</span><input type="range" id="bgDim" min="0" max="85" value="16"><output id="bgDimOut">16</output></label>
-              <label class="range-row"><span>비네팅</span><input type="range" id="bgVignette" min="0" max="100" value="34"><output id="bgVignetteOut">34</output></label>
-            </div>
+        <div class="pane">
+          <div class="pane-title">텍스트 레이어</div>
+          <div class="btn-grid3">
+            <button class="btn sm" type="button" data-add-text="main">+ 메인 제목</button>
+            <button class="btn sm" type="button" data-add-text="sub">+ 서브 제목</button>
+            <button class="btn sm" type="button" data-add-text="badge">+ 상단 배지</button>
+          </div>
+        </div>
 
-            <div class="field-label">그라데이션 프리셋</div>
-            <div class="swatch-grid" id="gradSwatches"></div>
-            <label class="range-row mt8"><span>각도</span><input type="range" id="gradAngle" min="0" max="360" value="135"><output id="gradAngleOut">135°</output></label>
-          </section>
+        <div class="pane">
+          <div class="pane-title">강조 스티커</div>
+          <div class="sticker-grid" id="stickerGrid"></div>
+        </div>
 
-          <section class="block">
-            <div class="block-head"><h2>텍스트 레이어</h2><span class="pill" id="layerCount">3</span></div>
-            <div class="layer-list" id="layerList"></div>
-            <div class="btn-row mt8">
-              <button class="btn btn-soft btn-sm" data-add-layer="main">＋ 메인 제목</button>
-              <button class="btn btn-soft btn-sm" data-add-layer="sub">＋ 서브 제목</button>
-              <button class="btn btn-soft btn-sm" data-add-layer="badge">＋ 배지</button>
-            </div>
-          </section>
+        <div class="pane">
+          <div class="pane-title">레이어 <span class="pane-hint">위가 앞</span></div>
+          <ul class="layer-list" id="layerList"></ul>
+        </div>
 
-          <section class="block">
-            <div class="block-head"><h2>스티커 · 강조</h2></div>
-            <p class="block-sub">추가한 뒤 캔버스에서 옮기고, 모서리를 끌어 크기를 바꿉니다.</p>
-            <div class="sticker-grid" id="stickerGrid"></div>
-          </section>
-
-          <section class="block">
-            <div class="block-head"><h2>유튜브 피드 미리보기</h2></div>
-            <label class="field"><span>영상 제목</span><input type="text" id="feedTitle" maxlength="100" value="빌린 돈 3억, 결국엔 이렇게 됩니다"></label>
-            <label class="field"><span>채널명</span><input type="text" id="feedChannel" maxlength="40" value="@내채널"></label>
-            <div class="seg-row">
-              <div class="seg" id="feedDevice" role="group" aria-label="미리보기 기기">
-                <button data-device="pc" class="is-active">PC</button><button data-device="mobile">모바일</button>
-              </div>
-              <div class="seg" id="feedTheme" role="group" aria-label="미리보기 테마">
-                <button data-theme="dark" class="is-active">다크</button><button data-theme="light">라이트</button>
-              </div>
-            </div>
-            <button class="btn btn-block btn-accent mt8" id="btnFeedOpen">실제 피드에서 보기</button>
-          </section>
+        <div class="pane site-links">
+          <div class="pane-title">가이드 &amp; 정보</div>
+          <div class="link-list">
+            <a href="guides/thumbnail-ctr/">썸네일 CTR · 1280×720 규격 가이드</a>
+            <a href="guides/shorts-safezone/">쇼츠 세이프존 · 1080×1920 가이드</a>
+            <button type="button" data-doc="guide">TubeKit 사용 가이드</button>
+            <button type="button" data-doc="terms">이용약관</button>
+            <button type="button" data-doc="privacy">개인정보처리방침</button>
+          </div>
+          <p class="site-note">100% 브라우저에서 동작 · 업로드 없음 · 무료</p>
         </div>
       </aside>
 
-      <div class="stage" id="thumbStage">
-        <div class="stage-bar">
-          <div class="stage-meta">
-            <span class="tag">1280 × 720</span>
-            <span class="tag tag-dim">PNG · 16:9</span>
-            <span class="tag tag-live" id="thumbPresetTag">사이다 · 뉴스 속보</span>
+      <div class="center">
+        <div class="center-bar">
+          <div class="cb-left">
+            <span class="badge-dim">1280 × 720 · HD</span>
+            <span class="hint">드래그 이동 · 휠/핀치 크기 · 모서리 핸들로 크기 조절</span>
           </div>
-          <div class="stage-tools">
-            <button class="btn btn-ghost btn-sm" id="btnThumbUndo" title="마지막 작업 되돌리기">↺ 되돌리기</button>
-            <button class="btn btn-ghost btn-sm" id="btnThumbCenter">가운데 정렬</button>
+          <div class="cb-right">
+            <button class="btn xs ghost toggle" id="btnGuides" type="button">격자선</button>
+            <button class="btn xs ghost" id="btnDeselect" type="button">선택 해제</button>
           </div>
         </div>
-
-        <div class="canvas-shell" id="thumbShell">
-          <div class="canvas-glow" aria-hidden="true"></div>
-          <canvas id="thumbCanvas" width="1280" height="720" aria-label="썸네일 편집 캔버스"></canvas>
-        </div>
-
-        <div class="stage-foot">
-          <p class="stage-note" id="thumbNote">글자·스티커를 끌어 옮기고, 스티커 오른쪽 아래 핸들로 크기를 조절하세요. 배경 이미지는 휠로 확대됩니다.</p>
-          <div class="btn-row">
-            <button class="btn btn-soft" id="btnThumbFeed">👁 피드 미리보기</button>
-            <button class="btn btn-primary" id="btnThumbDownload">⬇ PNG 다운로드</button>
+        <div class="stage" id="thumbStage">
+          <div class="canvas-wrap" id="thumbWrap">
+            <canvas id="thumbCanvas" aria-label="썸네일 캔버스"></canvas>
+            <div class="drop-overlay">이미지를 놓으면 배경으로 설정됩니다</div>
           </div>
         </div>
       </div>
 
-      <aside class="panel panel-r" aria-label="속성 패널">
-        <div class="panel-head">
-          <h2 id="propTitle">속성</h2>
-          <button class="mini-btn" id="btnDeselect">선택 해제</button>
+      <aside class="panel panel-right">
+        <div class="pane">
+          <div class="pane-title" id="layerPropsTitle">선택 레이어</div>
+          <div id="layerProps"></div>
         </div>
-        <div class="panel-scroll" id="propPanel"></div>
+        <div class="pane">
+          <div class="pane-title">배경 보정 <button class="link-btn" id="bgAdjReset" type="button">초기화</button></div>
+          <div id="bgProps"></div>
+        </div>
       </aside>
     </section>
 
-    <!-- ================= SHORTS STUDIO ================= -->
-    <section class="studio studio-shorts" id="view-shorts" aria-labelledby="tabShorts" hidden>
-      <aside class="panel panel-l" aria-label="쇼츠 컷 목록">
-        <div class="panel-scroll">
-          <section class="block">
-            <div class="block-head"><h2>이미지 컷</h2><span class="pill" id="cutCount">0컷</span></div>
-            <div class="dropzone" id="shortsDrop" tabindex="0" role="button" aria-label="쇼츠 이미지 업로드">
-              <input type="file" id="shortsFile" accept="image/*" multiple hidden>
-              <span class="dz-icon" aria-hidden="true">
-                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 15l4.5-4.5 4 4L15 11l6 6" stroke-linecap="round"/><circle cx="8.5" cy="9" r="1.3"/></svg>
-              </span>
-              <b>이미지 여러 장 올리기</b>
-              <span>끌어다 놓기 또는 클릭 (순서대로 컷이 됩니다)</span>
-              <em>JPG · PNG · WebP</em>
-            </div>
-            <div class="btn-row mt8">
-              <button class="btn btn-soft btn-sm" id="btnShortsSample">✨ 샘플 3컷</button>
-              <button class="btn btn-ghost btn-sm" id="btnShortsClear">전체 삭제</button>
-            </div>
-          </section>
-
-          <section class="block block-flush">
-            <div class="cut-list" id="cutList"></div>
-            <div class="empty-state" id="cutEmpty">
-              <b>아직 컷이 없습니다</b>
-              <span>이미지를 올리거나 <b>샘플 3컷</b>을 눌러 바로 확인해 보세요.</span>
-            </div>
-          </section>
+    <!-- ===================== 2. SHORTS MAKER ===================== -->
+    <section class="studio" id="view-shorts" hidden>
+      <aside class="panel panel-left">
+        <div class="pane">
+          <div class="pane-title">컷 이미지 <span class="chip" id="clipCount">0</span></div>
+          <label class="dropzone" id="clipDrop">
+            <input type="file" accept="image/*" multiple id="clipFile" hidden>
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>
+            <b>이미지 여러 장 업로드</b>
+            <span>클릭하거나 드래그 앤 드롭 (오디오 파일은 BGM으로)</span>
+          </label>
+          <div class="row-btns">
+            <button class="btn sm ghost" id="btnDemoClips" type="button">데모 컷 불러오기</button>
+            <button class="btn sm ghost danger" id="btnClearClips" type="button">전체 삭제</button>
+          </div>
+        </div>
+        <div class="pane">
+          <ul class="clip-list" id="clipList"></ul>
         </div>
       </aside>
 
-      <div class="stage" id="shortsStage">
-        <div class="stage-bar">
-          <div class="stage-meta">
-            <span class="tag">1080 × 1920</span>
-            <span class="tag tag-dim">9:16</span>
-            <span class="tag tag-live" id="shortsDurTag">0.0초</span>
+      <div class="center">
+        <div class="center-bar">
+          <div class="cb-left">
+            <span class="badge-dim">1080 × 1920 · 9:16</span>
+            <span class="hint">Space 재생/정지 · ←/→ 1초 이동</span>
           </div>
-          <div class="stage-tools">
-            <button class="btn btn-ghost btn-sm is-on" id="btnSafeToggle" aria-pressed="true">세이프존 가이드</button>
-          </div>
-        </div>
-
-        <div class="canvas-shell canvas-shell-tall" id="shortsShell">
-          <canvas id="shortsCanvas" width="1080" height="1920" aria-label="쇼츠 미리보기 캔버스"></canvas>
-          <div class="shorts-placeholder" id="shortsPlaceholder">
-            <b>9:16 세로 캔버스</b>
-            <span>샘플 3컷을 불러와 재생해 보세요</span>
-            <button class="btn btn-accent btn-sm" id="btnShortsSample2">✨ 샘플 3컷 불러오기</button>
+          <div class="cb-right">
+            <button class="btn xs ghost toggle is-on" id="btnSafe" type="button">세이프존 가이드</button>
           </div>
         </div>
-
-        <div class="player-bar">
-          <button class="play-btn" id="btnPlay" aria-label="재생">▶</button>
-          <span class="timecode" id="timeLabel">0:00 / 0:00</span>
-          <div class="timeline" id="timeline">
-            <div class="tl-cuts" id="tlCuts"></div>
-            <div class="tl-fill" id="tlFill"></div>
-            <div class="tl-head" id="tlHead"></div>
-            <input type="range" id="tlRange" min="0" max="1000" value="0" aria-label="타임라인">
+        <div class="stage" id="shortsStage">
+          <div class="canvas-wrap" id="shortsWrap">
+            <canvas id="shortsCanvas" aria-label="쇼츠 미리보기 캔버스"></canvas>
+            <div class="drop-overlay">이미지 = 컷 추가 · 오디오 = BGM</div>
           </div>
         </div>
-
-        <div class="stage-foot">
-          <p class="stage-note" id="shortsNote">컷마다 자막과 재생 시간을 정하고, 마지막에 영상으로 내보내세요.</p>
-          <div class="btn-row">
-            <button class="btn btn-primary" id="btnExport">🎥 영상 내보내기</button>
+        <div class="transport">
+          <button class="play-btn" id="btnPlay" type="button" aria-label="재생"></button>
+          <div class="time"><span id="tCur">0:00.0</span><i>/</i><span id="tTotal">0:00.0</span></div>
+          <div class="timeline" id="timeline" aria-label="타임라인 스크러버">
+            <div class="tl-track" id="tlTrack"></div>
+            <div class="playhead" id="playhead"></div>
           </div>
         </div>
       </div>
 
-      <aside class="panel panel-r" aria-label="쇼츠 설정">
-        <div class="panel-head"><h2>자막 · 사운드</h2></div>
-        <div class="panel-scroll">
-          <section class="block">
-            <div class="block-head"><h2>자막 스타일</h2></div>
-            <label class="field"><span>폰트</span>
-              <select id="subFont">
-                <option value="Noto Sans KR">노토 산스 (굵은 고딕)</option>
-                <option value="Black Han Sans">블랙 한 산스</option>
-                <option value="Do Hyeon">도현</option>
-                <option value="Jua">주아</option>
-                <option value="Pretendard">프리텐다드</option>
-              </select>
-            </label>
-            <div class="range-list">
-              <label class="range-row"><span>크기</span><input type="range" id="subSize" min="40" max="110" value="68"><output id="subSizeOut">68</output></label>
-              <label class="range-row"><span>외곽선</span><input type="range" id="subStroke" min="0" max="16" value="7"><output id="subStrokeOut">7</output></label>
-              <label class="range-row"><span>박스 농도</span><input type="range" id="subBoxOpacity" min="0" max="100" value="55"><output id="subBoxOpacityOut">55</output></label>
-            </div>
-            <div class="field-label">위치</div>
-            <div class="seg seg-full" id="subPos" role="group" aria-label="자막 위치">
-              <button data-pos="top">상단</button><button data-pos="middle">중앙</button><button data-pos="bottom" class="is-active">하단</button>
-            </div>
-            <label class="check-row mt8"><input type="checkbox" id="subBox" checked><span>반투명 박스 배경</span></label>
-            <label class="check-row"><input type="checkbox" id="subStrokeOn" checked><span>외곽선 사용</span></label>
-            <label class="check-row"><input type="checkbox" id="subShadow" checked><span>그림자</span></label>
-          </section>
-
-          <section class="block">
-            <div class="block-head"><h2>배경 음악</h2><button class="mini-btn" id="bgmRemove" hidden>제거</button></div>
-            <div class="dropzone dz-sm" id="bgmDrop" tabindex="0" role="button" aria-label="배경 음악 업로드">
-              <input type="file" id="bgmFile" accept="audio/mpeg,audio/mp3,audio/wav,audio/x-wav,audio/mp4,audio/m4a,audio/aac,audio/*" hidden>
-              <span class="dz-icon" aria-hidden="true">🎵</span>
-              <b>BGM 파일 올리기</b>
-              <span>MP3 · WAV · M4A</span>
-            </div>
-            <p class="file-line"><span id="bgmName">선택된 음악 없음</span></p>
-            <label class="range-row"><span>볼륨</span><input type="range" id="bgmVolume" min="0" max="100" value="55"><output id="bgmVolumeOut">55</output></label>
-            <p class="hint">내보내기 영상 길이에 맞춰 음악이 재생됩니다. (길면 끝에서 잘림)</p>
-          </section>
-
-          <section class="block">
-            <div class="block-head"><h2>영상 내보내기</h2></div>
-            <label class="field"><span>초당 프레임</span>
-              <select id="exportFps"><option value="30" selected>30fps (권장)</option><option value="24">24fps (시네마)</option><option value="60">60fps (부드럽게)</option></select>
-            </label>
-            <p class="hint" id="exportFormatHint">MP4 지원 여부를 확인하는 중…</p>
-            <button class="btn btn-block btn-primary" id="btnExport2">🎥 영상으로 내보내기</button>
-            <div class="export-progress" id="exportProgress" hidden>
-              <div class="xp-head"><span id="xpLabel">내보내는 중…</span><b id="xpPct">0%</b></div>
-              <div class="xp-track"><i id="xpBar"></i></div>
-              <p class="hint" id="xpNote">녹화 중에는 이 탭을 닫지 마세요. 실제 재생 시간만큼 걸립니다.</p>
-            </div>
-            <div class="export-done" id="exportDone" hidden>
-              <b>✅ 영상이 저장되었습니다</b>
-              <span id="exportInfo"></span>
-              <a class="btn btn-soft btn-sm" id="exportAgain" download>다시 다운로드</a>
-            </div>
-          </section>
-
-          <section class="block">
-            <div class="block-head"><h2>쇼츠 세이프존</h2></div>
-            <p class="block-sub">유튜브 쇼츠 UI(우측 좋아요·댓글, 하단 제목)가 가리는 영역을 표시합니다. 내보낸 영상에는 포함되지 않습니다.</p>
-            <label class="check-row"><input type="checkbox" id="safeZone" checked><span>가이드 표시</span></label>
-          </section>
+      <aside class="panel panel-right">
+        <div class="pane">
+          <div class="pane-title" id="clipPropsTitle">선택한 컷</div>
+          <div id="clipProps"></div>
+        </div>
+        <div class="pane">
+          <div class="pane-title">전환 · 오디오</div>
+          <div id="globalProps"></div>
+        </div>
+        <div class="pane">
+          <div class="pane-title">내보내기</div>
+          <div id="exportProps"></div>
+        </div>
+        <div class="pane site-links">
+          <div class="pane-title">가이드 &amp; 정보</div>
+          <div class="link-list">
+            <a href="guides/thumbnail-ctr/">썸네일 CTR · 1280×720 규격 가이드</a>
+            <a href="guides/shorts-safezone/">쇼츠 세이프존 · 1080×1920 가이드</a>
+            <button type="button" data-doc="guide">TubeKit 사용 가이드</button>
+            <button type="button" data-doc="terms">이용약관</button>
+            <button type="button" data-doc="privacy">개인정보처리방침</button>
+          </div>
+          <p class="site-note">100% 브라우저에서 동작 · 업로드 없음 · 무료</p>
         </div>
       </aside>
     </section>
   </main>
 
-  <footer class="site-foot">
-    <div class="foot-in">
-      <p><b>TubeKit</b> · 유튜브 썸네일 &amp; 쇼츠 스튜디오 · 100% 브라우저 실행</p>
-      <nav>
-        <button data-modal="guide">사용 가이드</button>
-        <button data-modal="privacy">개인정보처리방침</button>
-        <button data-modal="terms">이용약관</button>
-        <a href="guides/thumbnail-ctr/">썸네일 CTR 가이드</a>
-        <a href="guides/shorts-safezone/">쇼츠 세이프존 가이드</a>
-        <a href="sitemap.xml">사이트맵</a>
-      </nav>
+  <!-- ===================== FEED PREVIEW MODAL ===================== -->
+  <div class="modal" id="feedModal" hidden>
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-card feed-card" role="dialog" aria-label="유튜브 피드 미리보기">
+      <div class="modal-head">
+        <div class="mh-title">유튜브 피드 미리보기</div>
+        <div class="seg" id="feedDevice">
+          <button type="button" data-v="pc" class="is-active">PC</button>
+          <button type="button" data-v="mobile">모바일</button>
+        </div>
+        <div class="seg" id="feedTheme">
+          <button type="button" data-v="dark" class="is-active">다크</button>
+          <button type="button" data-v="light">라이트</button>
+        </div>
+        <label class="switch inline"><span>내 썸네일 표시</span><input type="checkbox" id="feedMark" checked></label>
+        <button class="icon-btn lg" type="button" data-close aria-label="닫기">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <div class="feed-inputs">
+        <label>영상 제목<input class="input" id="feedTitle" maxlength="100"></label>
+        <label>채널명<input class="input" id="feedChannel" value="내 채널"></label>
+        <label>조회수<input class="input" id="feedViews" value="조회수 3.2만회"></label>
+        <label>업로드<input class="input" id="feedAgo" value="2시간 전"></label>
+        <label>길이<input class="input" id="feedDuration" value="12:34"></label>
+      </div>
+      <div class="feed-stage" id="feedStage"><div id="feedView"></div></div>
     </div>
-  </footer>
-</div>
-
-<!-- Feed preview overlay -->
-<div class="feedview" id="feedView" hidden role="dialog" aria-modal="true" aria-label="유튜브 피드 미리보기">
-  <div class="feedview-bar">
-    <b>유튜브 피드 미리보기</b>
-    <div class="seg" id="feedDevice2" role="group" aria-label="기기"><button data-device="pc" class="is-active">PC</button><button data-device="mobile">모바일</button></div>
-    <div class="seg" id="feedTheme2" role="group" aria-label="테마"><button data-theme="dark" class="is-active">다크</button><button data-theme="light">라이트</button></div>
-    <button class="icon-btn" id="feedClose" aria-label="닫기">✕</button>
   </div>
-  <div class="feedview-stage" id="feedStage"></div>
-  <p class="feedview-note">실제 유튜브 홈 피드와 같은 16:9 비율·레이아웃으로 미리 보여줍니다. 썸네일의 작은 글자가 읽히는지 꼭 확인하세요.</p>
-</div>
 
-<!-- Modal root -->
-<div class="modal-root" id="modalRoot" hidden>
-  <div class="modal-backdrop" data-close="1"></div>
-  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <header class="modal-head"><h2 id="modalTitle">안내</h2><button class="icon-btn" data-close="1" aria-label="닫기">✕</button></header>
-    <div class="modal-body" id="modalBody"></div>
+  <!-- ===================== EXPORT MODAL ===================== -->
+  <div class="modal" id="exportModal" hidden>
+    <div class="modal-backdrop"></div>
+    <div class="modal-card export-card" role="dialog" aria-label="영상 내보내기">
+      <div class="ex-body">
+        <div class="ex-live" id="exLive"></div>
+        <div class="ex-info">
+          <div class="ex-title" id="exTitle">영상 렌더링 중…</div>
+          <div class="ex-sub" id="exSub"></div>
+          <div class="progress" id="exProgress"><div class="bar" id="exBar"></div></div>
+          <div class="ex-meta"><span id="exPct">0%</span><span id="exEta"></span></div>
+        </div>
+      </div>
+      <video id="exVideo" controls playsinline hidden></video>
+      <div class="ex-actions">
+        <button class="btn ghost" id="exCancel" type="button">취소</button>
+        <a class="btn primary" id="exDownload" hidden>다시 다운로드</a>
+        <button class="btn" id="exClose" type="button" hidden>닫기</button>
+      </div>
+    </div>
   </div>
-</div>
 
-<div class="toast" id="toast" hidden role="status" aria-live="polite"></div>
+  <!-- ===================== GUIDE / POLICY MODAL ===================== -->
+  <div class="modal" id="docModal" hidden>
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-card doc-card" role="dialog" aria-label="가이드 및 약관">
+      <div class="modal-head">
+        <div class="mh-title" id="docTitle">TubeKit 사용 가이드</div>
+        <button class="icon-btn lg" type="button" data-close aria-label="닫기">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <div class="doc-body" id="docBody"></div>
+    </div>
+  </div>
 
-<noscript><div class="noscript">TubeKit은 브라우저에서 직접 실행되는 도구입니다. JavaScript를 켜 주세요.</div></noscript>
+  <div class="toasts" id="toasts" aria-live="polite"></div>
 
-<script src="assets/js/presets.js"></script>
-<script src="assets/js/thumb.js"></script>
-<script src="assets/js/shorts.js"></script>
-<script src="assets/js/app.js"></script>
+  <script src="app.js"></script>
 </body>
 </html>
