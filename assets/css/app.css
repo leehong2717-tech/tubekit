@@ -609,7 +609,8 @@ input[type=range]:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 2px var(-
   .top-actions .btn{display:none}
   .top-actions .btn-primary{display:inline-flex}
   .stage-foot{position:sticky;bottom:0;z-index:30;background:rgba(10,13,19,.96);backdrop-filter:blur(12px);border-top:1px solid var(--line-strong)}
-  .player-bar{position:sticky;bottom:60px;z-index:29;background:#0C0F16}
+  .player-bar{position:static}
+  .toast{bottom:84px}
   .feedview-stage{padding:12px}
   .yt{width:100%}
 }

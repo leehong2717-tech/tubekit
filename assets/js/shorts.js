@@ -804,7 +804,7 @@
     var availW = rect.width - 40;
     var availH;
     if (window.innerWidth <= 1040) {
-      availH = Math.min(window.innerHeight * 0.68, 720);
+      availH = Math.min(window.innerHeight * 0.56, 620);
     } else {
       availH = window.innerHeight - rect.top - 200;
     }
