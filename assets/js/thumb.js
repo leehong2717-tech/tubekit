@@ -397,6 +397,15 @@
     drawSelection();
   }
 
+  function drawScene(showSelection) {
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+    drawBackground();
+    for (var i = 0; i < state.layers.length; i++) drawTextLayer(state.layers[i]);
+    drawStickers();
+    if (showSelection) drawSelection();
+  }
+
   var rafPending = false;
   function schedule() {
     if (rafPending) return;
@@ -581,7 +590,7 @@
         '<span class="pc-bg" style="background:' + grad + '"></span>' +
         '<span class="pc-body">' +
         (p.badge ? '<span class="pc-badge" style="background:' + p.badgeColor + '">' + p.badge + '</span>' : '') +
-        '<span class="pc-title" style="' + (p.id === 'vlog' ? 'text-align:left;font-family:Jua,sans-serif;-webkit-text-stroke-width:0' : '') + '">' + p.sample.replace(/\n/g, '<br>') + '</span>' +
+        '<span class="pc-title" style="' + (p.id === 'vlog' ? 'text-align:left;font-family:Jua,sans-serif;-webkit-text-stroke-width:0' : '') + '">' + (p.id === 'game' ? p.sample.replace(/\n/g, ' ') : p.sample.replace(/\n/g, '<br>')) + '</span>' +
         '</span>';
       b.addEventListener('click', function () { applyPreset(p.id); });
       grid.appendChild(b);
@@ -936,7 +945,8 @@
 
   function addSticker(def) {
     pushUndo();
-    var s = TK.sticker({ kind: def.kind, label: def.label, color: def.color, x: 980 + Math.random() * 120, y: 200 + Math.random() * 240 });
+    var n = state.stickers.length;
+    var s = TK.sticker({ kind: def.kind, label: def.label, color: def.color, x: 1010 + (n % 3) * 26, y: 520 + (n % 2) * 34 });
     state.stickers.push(s);
     select(s.id);
     renderLayerList();
@@ -976,7 +986,13 @@
 
   /* ================= feed preview ================= */
   function feedImageUrl() {
-    try { return canvas.toDataURL('image/jpeg', 0.9); } catch (e) { return ''; }
+    var url = '';
+    try {
+      drawScene(false);
+      url = canvas.toDataURL('image/jpeg', 0.9);
+    } catch (e) { url = ''; }
+    drawScene(true);
+    return url;
   }
 
   function feedData() {
@@ -1077,8 +1093,9 @@
 
   /* ================= download ================= */
   function downloadPng() {
-    render();
+    drawScene(false);
     canvas.toBlob(function (blob) {
+      drawScene(true);
       if (!blob) { TK.toast('이미지를 만들지 못했습니다'); return; }
       TK.saveBlob(blob, 'tubekit-thumbnail-' + TK.stamp() + '.png');
       TK.toast('1280×720 PNG 저장 완료 (' + Math.round(blob.size / 1024) + 'KB)');
@@ -1130,7 +1147,7 @@
         var b = document.createElement('button');
         b.type = 'button';
         b.className = 'sticker-btn';
-        b.innerHTML = '<b>' + def.icon + '</b><span>' + def.label + '</span>';
+        b.innerHTML = '<b class="b-' + def.kind + '">' + def.icon + '</b><span>' + def.sub + '</span>';
         b.addEventListener('click', function () { addSticker(def); });
         sg.appendChild(b);
       });
@@ -1258,6 +1275,7 @@
     if (ds) ds.addEventListener('click', function () { select(null); });
 
     if (canvas) canvas.addEventListener('pointerdown', hideCanvasHint, { once: true });
+    setTimeout(hideCanvasHint, 6500);
 
     TK.ensureFonts().then(function () { render(); });
     render();

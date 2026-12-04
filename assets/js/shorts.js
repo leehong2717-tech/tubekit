@@ -197,7 +197,7 @@
         ctx.restore();
       }
     }
-    if (state.safe && !isExport) drawSafeZone();
+    if (state.safe && !isExport && state.cuts.length) drawSafeZone();
   }
 
   /* ---------- playback ---------- */
@@ -337,7 +337,7 @@
       }).join('');
       el.innerHTML =
         '<div class="cut-top" data-act="select">' +
-        '<div class="cut-thumb"><img src="' + cut.img.src + '" alt=""><span class="cut-no">' + (i + 1) + '</span></div>' +
+        '<div class="cut-thumb"><img src="' + (cut.thumb || cut.img.src) + '" alt=""><span class="cut-no">' + (i + 1) + '</span></div>' +
         '<div class="cut-meta"><b>컷 ' + (i + 1) + '</b><span>' + cut.duration.toFixed(1) + '초 · ' + motionLabel(cut.motion) + '</span></div>' +
         '<div class="cut-mini">' +
         '<button type="button" data-act="up" title="위로" aria-label="위로">↑</button>' +
@@ -445,6 +445,7 @@
         state.cuts.push({
           id: TK.uid('cut'),
           img: img,
+          thumb: makeThumb(img),
           name: arr[i].name,
           duration: 3,
           motion: ['in', 'out', 'right', 'left'][state.cuts.length % 4],
@@ -455,6 +456,18 @@
       afterCutsChange(arr.length + '컷을 추가했습니다');
       if (!playing) { t = 0; }
     }).catch(function (err) { TK.toast(err.message); });
+  }
+
+  function makeThumb(img) {
+    try {
+      var c = document.createElement('canvas');
+      c.width = 96; c.height = 170;
+      var x = c.getContext('2d');
+      var iw = img.naturalWidth || img.width, ih = img.naturalHeight || img.height;
+      var s = Math.max(c.width / iw, c.height / ih);
+      x.drawImage(img, (c.width - iw * s) / 2, (c.height - ih * s) / 2, iw * s, ih * s);
+      return c.toDataURL('image/jpeg', 0.72);
+    } catch (e) { return img.src; }
   }
 
   function makeSample(title, sub, c1, c2, idx) {
@@ -514,6 +527,7 @@
         return {
           id: TK.uid('cut'),
           img: img,
+          thumb: img.src,
           name: 'sample-' + (i + 1) + '.jpg',
           duration: 3,
           motion: ['in', 'out', 'right'][i],
@@ -578,8 +592,7 @@
       return;
     }
     var m = pickMime();
-    if (m.indexOf('mp4') === 0) el.textContent = '이 브라우저는 MP4로 저장됩니다 (' + m + ')';
-    else if (m) el.textContent = '이 브라우저는 WebM으로 저장됩니다. (MP4는 Chrome 최신 버전에서 지원)';
+    if (m) el.textContent = '내보내면 브라우저에 맞춰 MP4 또는 WebM으로 저장됩니다. (Chrome은 MP4 우선)';
     else el.textContent = '지원되는 영상 형식을 찾지 못했습니다.';
   }
 
@@ -634,22 +647,39 @@
     rec.ondataavailable = function (e) { if (e.data && e.data.size) chunks.push(e.data); };
     rec.onstop = function () {
       var blob = new Blob(chunks, { type: usedMime.split(';')[0] });
-      var ext = usedMime.indexOf('mp4') === 0 ? 'mp4' : 'webm';
-      var name = 'tubekit-short-' + TK.stamp() + '.' + ext;
-      TK.saveBlob(blob, name);
-      var sizeMb = (blob.size / (1024 * 1024)).toFixed(1);
-      var info = document.getElementById('exportInfo');
-      if (info) info.textContent = name + ' · ' + sizeMb + 'MB · ' + totalDuration().toFixed(1) + '초 · ' + ext.toUpperCase();
-      var again = document.getElementById('exportAgain');
-      if (again) { again.href = URL.createObjectURL(blob); again.download = name; }
-      if (done) done.hidden = false;
-      if (progress) progress.hidden = true;
-      exporting = false;
-      btns.forEach(function (b) { if (b) b.disabled = false; });
-      var pct = document.getElementById('xpPct');
-      if (pct) pct.textContent = '100%';
-      TK.toast(ext.toUpperCase() + ' 저장 완료 (' + sizeMb + 'MB)');
-      renderFrame(Math.min(t, Math.max(0, totalDuration() - 0.001)), false);
+      var fr = new FileReader();
+      var done = function (ext) {
+        var name = 'tubekit-short-' + TK.stamp() + '.' + ext;
+        TK.saveBlob(blob, name);
+        var sizeMb = (blob.size / (1024 * 1024)).toFixed(1);
+        var info = document.getElementById('exportInfo');
+        if (info) info.textContent = name + ' · ' + sizeMb + 'MB · ' + totalDuration().toFixed(1) + '초 · ' + ext.toUpperCase();
+        var again = document.getElementById('exportAgain');
+        if (again) { again.href = URL.createObjectURL(blob); again.download = name; }
+        if (done2) done2.hidden = false;
+        if (progress) progress.hidden = true;
+        exporting = false;
+        btns.forEach(function (b) { if (b) b.disabled = false; });
+        var pct = document.getElementById('xpPct');
+        if (pct) pct.textContent = '100%';
+        var hint = document.getElementById('exportFormatHint');
+        if (hint) hint.textContent = '이 브라우저에서는 ' + ext.toUpperCase() + '로 저장됩니다.';
+        TK.toast(ext.toUpperCase() + ' 저장 완료 (' + sizeMb + 'MB)');
+        t = 0;
+        renderFrame(0, false);
+        updateTimeline();
+      };
+      var done2 = document.getElementById('exportDone');
+      try {
+        fr.onload = function () {
+          var u8 = new Uint8Array(fr.result);
+          var brand = String.fromCharCode(u8[4], u8[5], u8[6], u8[7]);
+          done(brand === 'ftyp' ? 'mp4' : 'webm');
+        };
+        fr.readAsArrayBuffer(blob.slice(0, 16));
+      } catch (e) {
+        done(usedMime.indexOf('mp4') === 0 ? 'mp4' : 'webm');
+      }
     };
 
     try {
@@ -764,7 +794,7 @@
     var availW = rect.width - 40;
     var availH;
     if (window.innerWidth <= 1040) {
-      availH = Math.min(window.innerHeight * 0.60, 640);
+      availH = Math.min(window.innerHeight * 0.68, 720);
     } else {
       availH = window.innerHeight - rect.top - 200;
     }

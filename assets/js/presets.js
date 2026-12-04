@@ -36,13 +36,13 @@
   ];
 
   TK.STICKER_DEFS = [
-    { kind: 'badge', label: '속보', color: '#FF2E4C', icon: '속보' },
-    { kind: 'badge', label: '충격', color: '#FF2E8A', icon: '충격' },
-    { kind: 'badge', label: '100%', color: '#FFC53D', icon: '100%' },
-    { kind: 'badge', label: '실화', color: '#00D4FF', icon: '실화' },
-    { kind: 'arrow', label: '화살표', color: '#FFD400', icon: '➜' },
-    { kind: 'circle', label: '강조 원', color: '#FF2E4C', icon: '⭕' },
-    { kind: 'box', label: '테두리', color: '#00D4FF', icon: '▢' }
+    { kind: 'badge', label: '속보', color: '#FF2E4C', icon: '속보', sub: '배지' },
+    { kind: 'badge', label: '충격', color: '#FF2E8A', icon: '충격', sub: '배지' },
+    { kind: 'badge', label: '100%', color: '#FFC53D', icon: '100%', sub: '배지' },
+    { kind: 'badge', label: '실화', color: '#00D4FF', icon: '실화', sub: '배지' },
+    { kind: 'arrow', label: '화살표', color: '#FFD400', icon: '➜', sub: '강조' },
+    { kind: 'circle', label: '강조 원', color: '#FF2E4C', icon: '⭕', sub: '빨간 원' },
+    { kind: 'box', label: '테두리', color: '#00D4FF', icon: '▢', sub: '테두리' }
   ];
 
   /* ---------- layers ---------- */
